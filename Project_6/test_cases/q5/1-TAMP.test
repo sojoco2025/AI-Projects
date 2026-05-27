@@ -1,0 +1,33 @@
+class: "OutputTest"
+success: "PASS"
+failure: "NO PASS"
+
+# Python statements initializing variables for the test below.
+preamble: """
+from demo_too_narrow import *
+
+accept_hash = [33201972, 27361551, 14107669, 14362193, 6827935, 12519936]
+student_answer = q5_answer()
+characters = [ c for c in student_answer.lower() if c.isalpha() ]
+indices = [ ord(c) - ord("a") + 1 for c in characters ] # elements should range between 1-26
+
+# now we compute the hash 
+h = 0
+p = 31 # prime number
+m = 47004700 # big number
+for i, x in enumerate(indices):
+	this_base = 1
+	for _ in range(i): this_base = (this_base * p) % m
+	h = (h + x*this_base) % m
+
+if h in accept_hash:
+	ans = 'You get the answer right!'
+else:
+	ans = f'You answered {student_answer}, which hashes to {h}. That answer is not one of the acceptable answers.'
+"""
+
+# A python expression to be evaluated.  This expression must return the 
+# same result for the student and instructor's code.
+
+test: "ans"
+
